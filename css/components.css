@@ -218,10 +218,6 @@
   color: var(--secondary-txt-light-200);
 }
 
-.error-layout {
-  display: none;
-}
-
 .errors-container {
   color: #c26d6d;
   background-color: #f9c7c6;
@@ -246,4 +242,8 @@
 
 .error {
   line-height: 1.25;
+}
+
+.hidden {
+  display: none;
 }
