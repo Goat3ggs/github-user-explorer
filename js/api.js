@@ -25,7 +25,7 @@ export const getUser = async (username) => {
 };
 
 export const getRepos = async (username) => {
-  const repoUrl = `https://api.github.com/users/${username}/repos`;
+  const repoUrl = `https://api.github.com/users/${username}/repos?sort=updated`;
 
   try {
     const response = await fetch(repoUrl);
