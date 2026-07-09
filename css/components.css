@@ -218,6 +218,15 @@
   color: var(--secondary-txt-light-200);
 }
 
+.repo-message-container {
+  color: var(--secondary-txt-light-200);
+  background-color: var(--secondary-clr-lighter-gray);
+  border: 1px solid var(--secondary-txt-light-200);
+  border-radius: 6px;
+  padding: 0.7rem;
+  margin-top: 0.6rem;
+}
+
 .errors-container {
   color: #c26d6d;
   background-color: #f9c7c6;
