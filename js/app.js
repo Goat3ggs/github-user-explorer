@@ -50,10 +50,16 @@ form.addEventListener("submit", async (event) => {
     </p>
     `;
 
-    const firstFiveRepos = userRepos
-      .slice(0, 5)
-      .map((repo) => {
-        return `
+    const repoExists = userRepos.length;
+
+    if (repoExists === 0) {
+      userProjects.innerHTML =
+        '<div class="repo-message-container"><p class="message">This user does not have any repositories.</p></div>';
+    } else {
+      const firstFiveRepos = userRepos
+        .slice(0, 5)
+        .map((repo) => {
+          return `
       
         <div class="user-repo">
           <div class="project-info">
@@ -95,13 +101,13 @@ form.addEventListener("submit", async (event) => {
           </div>
         </div>
       `;
-      })
-      .join("");
-
-    userProjects.innerHTML =
-      '<p class="category-name">Pinned</p><div class="user-repos">' +
-      firstFiveRepos +
-      "</div>";
+        })
+        .join("");
+      userProjects.innerHTML =
+        '<p class="category-name">Recent</p><div class="user-repos">' +
+        firstFiveRepos +
+        "</div>";
+    }
 
     userContainer.appendChild(userInfoSide);
     userContainer.appendChild(userProjects);
