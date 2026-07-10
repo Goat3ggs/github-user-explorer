@@ -6,10 +6,12 @@ const searchBtn = document.querySelector(".searchbar__sbtn");
 const errorBox = document.querySelector(".errors-container");
 const errorMsg = document.querySelector(".error__message");
 const userContainer = document.querySelector(".user-info");
+const initialState = document.querySelector(".initial-empty-state");
 
 let typingTimer;
 
 const performSearch = async (username) => {
+  initialState.classList.add("hidden");
   errorBox.classList.add("hidden");
   userContainer.classList.add("hidden");
   searchBtn.textContent = "Loading...";
@@ -138,6 +140,7 @@ input.addEventListener("input", (event) => {
   if (!value) {
     userContainer.classList.add("hidden");
     errorBox.classList.add("hidden");
+    initialState.classList.remove("hidden");
     return;
   }
 
