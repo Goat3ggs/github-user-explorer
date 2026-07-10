@@ -7,22 +7,16 @@ const errorBox = document.querySelector(".errors-container");
 const errorMsg = document.querySelector(".error__message");
 const userContainer = document.querySelector(".user-info");
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const inputValue = input.value.trim();
+let typingTimer;
 
-  if (!inputValue) {
-    errorBox.classList.remove("hidden");
-    errorMsg.innerText = "Please enter a username";
-    return;
-  }
+const performSearch = async (username) => {
   errorBox.classList.add("hidden");
   searchBtn.textContent = "Loading...";
   searchBtn.disabled = true;
 
   try {
-    const userData = await getUser(inputValue);
-    const userRepos = await getRepos(inputValue);
+    const userData = await getUser(username);
+    const userRepos = await getRepos(username);
 
     console.log("API Data received:", userData);
     console.log("API repos received:", userRepos);
@@ -127,6 +121,33 @@ form.addEventListener("submit", async (event) => {
   } finally {
     searchBtn.textContent = "Search";
     searchBtn.disabled = false;
-    input.value = "";
   }
+};
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const inputValue = input.value.trim();
+
+  if (!inputValue) {
+    errorBox.classList.remove("hidden");
+    errorMsg.innerText = "Please enter a username";
+    return;
+  }
+
+  await performSearch(inputValue);
+});
+
+input.addEventListener("input", (event) => {
+  clearTimeout(typingTimer);
+  const value = event.target.value.trim();
+
+  if (!value) {
+    userContainer.classList.add("hidden");
+    errorBox.classList.add("hidden");
+    return;
+  }
+
+  typingTimer = setTimeout(() => {
+    performSearch(value);
+  }, 500);
 });
