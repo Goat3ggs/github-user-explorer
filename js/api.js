@@ -3,17 +3,28 @@ export const getUser = async (username) => {
   try {
     const response = await fetch(url);
 
-    if (response.status === 429) {
+    if (response.status === 429 || response.status === 403) {
       const retryAfter = response.headers.get("Retry-After") || 5;
-      console.warn(
-        `You have exceeded the search limit. Try again after ${retryAfter} seconds...`,
+
+      if (retryAfter) {
+        throw new Error(
+          `You have exceeded the GitHub API limit. Try again after ${retryAfter} seconds.`,
+        );
+      }
+
+      throw new Error(
+        "You have exceeded the GitHub API limit. Please wait and try again later.",
       );
-      await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-      return getUser(username);
+    }
+
+    if (response.status === 404) {
+      throw new Error("User not found.");
     }
 
     if (!response.ok) {
-      throw new Error(`User not found. Response status: ${response.status}`);
+      throw new Error(
+        `An error occurred while retrieving data. Status: ${response.status}`,
+      );
     }
 
     const userData = await response.json();
@@ -30,17 +41,28 @@ export const getRepos = async (username) => {
   try {
     const response = await fetch(repoUrl);
 
-    if (response.status === 429) {
+    if (response.status === 429 || response.status === 403) {
       const retryAfter = response.headers.get("Retry-After") || 5;
-      console.warn(
-        `You have exceeded the search limit. Try again after ${retryAfter} seconds...`,
+
+      if (retryAfter) {
+        throw new Error(
+          `You have exceeded the GitHub API limit. Try again after ${retryAfter} seconds.`,
+        );
+      }
+
+      throw new Error(
+        "You have exceeded the GitHub API limit. Please wait and try again later.",
       );
-      await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-      return getRepos(username);
+    }
+
+    if (response.status === 404) {
+      throw new Error("Repositories not found.");
     }
 
     if (!response.ok) {
-      throw new Error(`User not found. Response status: ${response.status}`);
+      throw new Error(
+        `An error occurred while retrieving data. Status: ${response.status}`,
+      );
     }
 
     const userData = await response.json();

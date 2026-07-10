@@ -11,6 +11,7 @@ let typingTimer;
 
 const performSearch = async (username) => {
   errorBox.classList.add("hidden");
+  userContainer.classList.add("hidden");
   searchBtn.textContent = "Loading...";
   searchBtn.disabled = true;
 
@@ -72,7 +73,7 @@ const performSearch = async (username) => {
               ></path>
             </svg>
             <div class="repo-title">
-              <a href=""
+              <a href="${repo.html_url}"
                 ><span class="repo-title__name">${repo.name}</span></a
               >
               <span class="repo-info__visible">${repo.private ? "Private" : "Public"}</span>
@@ -149,5 +150,5 @@ input.addEventListener("input", (event) => {
 
   typingTimer = setTimeout(() => {
     performSearch(value);
-  }, 500);
+  }, 600);
 });
