@@ -30,7 +30,6 @@ export const getUser = async (username) => {
     const userData = await response.json();
     return userData;
   } catch (error) {
-    console.error("Error fetching user: ", error.message);
     throw error;
   }
 };
@@ -68,7 +67,6 @@ export const getRepos = async (username) => {
     const userData = await response.json();
     return userData;
   } catch (error) {
-    console.error("Error fetching user: ", error.message);
     throw error;
   }
 };

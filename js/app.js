@@ -19,9 +19,6 @@ const performSearch = async (username) => {
     const userData = await getUser(username);
     const userRepos = await getRepos(username);
 
-    console.log("API Data received:", userData);
-    console.log("API repos received:", userRepos);
-
     userContainer.classList.remove("hidden");
     const userInfoSide = document.createElement("div");
     const userProjects = document.createElement("div");
@@ -107,18 +104,14 @@ const performSearch = async (username) => {
     userContainer.appendChild(userInfoSide);
     userContainer.appendChild(userProjects);
   } catch (error) {
-    let displayMessage = error.message;
-    if (error instanceof TypeError && error.message.includes("fetch")) {
-      displayMessage = "Network Problem! Check the internet connection.";
+    const displayMessage =
+      error instanceof TypeError
+        ? "Network problem. Check your internet connection."
+        : error.message;
 
-      console.error("Network Problem! Check the internet connection.");
-    } else {
-      console.error("Other JavaScript Error:", error.message);
-    }
     userContainer.classList.add("hidden");
     errorBox.classList.remove("hidden");
-    errorMsg.innerText = displayMessage;
-    console.error("Eroare in interfata:", error.message);
+    errorMsg.textContent = displayMessage;
   } finally {
     searchBtn.textContent = "Search";
     searchBtn.disabled = false;
@@ -131,7 +124,7 @@ form.addEventListener("submit", async (event) => {
 
   if (!inputValue) {
     errorBox.classList.remove("hidden");
-    errorMsg.innerText = "Please enter a username";
+    errorMsg.textContent = "Please enter a username";
     return;
   }
 
