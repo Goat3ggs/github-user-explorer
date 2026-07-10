@@ -36,7 +36,7 @@ html {
 
 body {
   color: var(--primary-txt-light-100);
-  background-color: var(--primary-clr-lighter-gray);
+  background-color: var(--secondary-clr-lighter-gray);
   min-height: 100vh;
   min-height: 100dvh;
   font-family: "Mona Sans VF", Arial, Helvetica, sans-serif;
